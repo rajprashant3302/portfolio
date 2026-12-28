@@ -6,6 +6,7 @@ import { homeImage } from "@/components/site/share";
 import { Count } from "@/components/site/count";
 import { siteUrl } from "@/lib/url";
 import { hasDb } from "@/lib/db";
+import { PageLoading } from "@/components/page-loading";
 import { Nav } from "@/components/site/nav";
 import { SocialIcon } from "@/components/site/icons";
 import { liveSections } from "@/components/site/sections";
@@ -32,6 +33,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <div className="ground" aria-hidden>{["main", "rose", "blue", "spark"].map((t) => <i key={t} data-tone={t} />)}</div>
       <a className="skip" href="#main">Skip to content</a>
       <Count />
+      <PageLoading />
       {process.env.VERCEL && <SpeedInsights />}
       <Nav name={profile.name} links={links} />
       <main id="main">

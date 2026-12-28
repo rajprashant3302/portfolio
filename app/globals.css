@@ -3,3 +3,13 @@ html { -webkit-text-size-adjust: 100%; color-scheme: light dark; }
 html[data-theme="light"] { color-scheme: light; }
 html[data-theme="dark"] { color-scheme: dark; }
 body { margin: 0; background: light-dark(#f0e8ef, #171029); }
+
+/* Shown while the next page is on its way. Quick pages arrive before it fades in. */
+.loading > div { position: fixed; z-index: 50; inset: 0; display: grid; grid-template-columns: repeat(3, 1.5rem); place-content: center; gap: 0.6rem; pointer-events: none; background: color-mix(in srgb, var(--bg, var(--color-panel)) 90%, transparent); color: var(--ink, var(--color-ink)); font-weight: 700; animation: loading-in 0.2s 0.15s both; }
+.loading i { height: 1.5rem; border-radius: 0.35rem; background: var(--main, var(--color-red)); animation: loading-hop 0.9s infinite cubic-bezier(0.4, 0, 0.3, 1); }
+.loading i:nth-child(2) { background: var(--spark, var(--color-red)); animation-delay: 0.12s; } .loading i:nth-child(3) { animation-delay: 0.24s; }
+.loading span { grid-column: 1 / -1; text-align: center; }
+@keyframes loading-in { from { opacity: 0; } }
+@keyframes loading-hop { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-1.1rem); } }
+@keyframes loading-fade { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .loading i { animation: loading-fade 1.6s infinite; } }

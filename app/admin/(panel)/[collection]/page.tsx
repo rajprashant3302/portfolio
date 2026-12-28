@@ -48,7 +48,7 @@ export default async function ListPage({ params }: { params: Promise<{ collectio
                 {config.states && item.published && <span className="chip live ml-2">{config.states.on}</span>}
                 {!item.published && <span className="chip off ml-2">{config.states?.off ?? "Hidden"}</span>}
                 {item.featured === true && <span className="chip ml-2">Featured</span>}
-                {config.subField && <p className="truncate text-soft">{String(item[config.subField] ?? "")}</p>}
+                {config.subField && <p className="line-clamp-2 break-words text-soft">{String(item[config.subField] ?? "")}</p>}
               </div>
               <div className="actions">
                 <form action={moveItem} className="flex">{hidden}

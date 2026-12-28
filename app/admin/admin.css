@@ -14,6 +14,9 @@
 }
 /* Written for a phone first; the only wide layout starts at 56rem. */
 .admin { min-height: 100svh; background: var(--color-panel); color: var(--color-ink); font-family: var(--font-body), system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.5; -webkit-tap-highlight-color: transparent; }
+/* Long text wraps inside its card instead of stretching the page. */
+.admin { overflow-wrap: break-word; }
+.admin .grid > * { min-width: 0; }
 .admin h1 { font-family: var(--font-display), sans-serif; font-size: clamp(1.55rem, 1.2rem + 1.6vw, 2.1rem); line-height: 1.15; letter-spacing: -0.01em; overflow-wrap: anywhere; }
 .admin h2 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
 .admin :focus-visible { outline: 3px solid var(--color-red); outline-offset: 2px; }
@@ -78,6 +81,7 @@
 .admin .status { width: auto; font-weight: 700; border-color: var(--color-red); color: var(--color-red); } .admin .status[data-closed] { border-color: var(--color-line); color: var(--color-soft); } .status option { color: var(--color-ink); background: var(--color-card); }
 .timeline li { position: relative; display: flex; gap: 0.6rem; padding-bottom: 0.5rem; } .timeline li:not(:last-child)::before { content: ""; position: absolute; left: 1.32rem; top: 2.35rem; bottom: -0.45rem; width: 2px; background: var(--color-line); }
 @media (min-width: 40rem) { .choices { grid-template-columns: repeat(4, 1fr); } .quick:has([type="date"]) { grid-template-columns: repeat(3, 1fr) auto; } .quick:not(:has([type="date"])) { grid-template-columns: 1fr 1fr auto; } .quick:not(:has([type="date"])) .btn { grid-column: auto; } }
+@media (max-width: 39.99rem) { .admin .actions { justify-content: space-between; gap: 0; } .admin .actions .btn { min-width: 2.75rem; padding-inline: 0.25rem; font-size: 0.97rem; } }
 @media (min-width: 40rem) { .admin .actions { width: auto; margin: 0; padding: 0; border: 0; } }
 @media (min-width: 72rem) { .board { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; } }
 

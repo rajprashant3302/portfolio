@@ -8,13 +8,13 @@ export default async function MessagesPage() {
   const messages = await listMessages();
   return (
     <>
-      <h1>Messages</h1>
+      <h1 className="mb-6">Messages</h1>
       {messages.length === 0 && <p>Nothing yet. Messages from the contact form on your site land here.</p>}
       <ul className="grid gap-3">
         {messages.map((m) => (
           <li key={m.id} className={`card grid gap-3 ${m.read ? "" : "border-red"}`}>
             <div className="flex flex-wrap justify-between gap-2">
-              <p><strong>{m.name}</strong>{!m.read && " "}{!m.read && <span className="chip">New</span>}<br /><a className="break-all underline" href={`mailto:${m.email}`}>{m.email}</a></p>
+              <p className="min-w-0"><strong>{m.name}</strong>{!m.read && " "}{!m.read && <span className="chip">New</span>}<br /><a className="break-all underline" href={`mailto:${m.email}`}>{m.email}</a></p>
               <time dateTime={m.at} className="text-soft">{new Date(m.at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" })} UTC</time>
             </div>
             <p className="whitespace-pre-wrap break-words">{m.message}</p>

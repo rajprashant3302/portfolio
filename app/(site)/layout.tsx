@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { getHome, getPages, getProfile } from "@/lib/data";
 import { word } from "@/lib/collections";
 import { homeImage } from "@/components/site/share";
@@ -31,6 +32,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <div className="ground" aria-hidden>{["main", "rose", "blue", "spark"].map((t) => <i key={t} data-tone={t} />)}</div>
       <a className="skip" href="#main">Skip to content</a>
       <Count />
+      {process.env.VERCEL && <SpeedInsights />}
       <Nav name={profile.name} links={links} />
       <main id="main">
         {!hasDb() && <p className="setup">Showing placeholder content. Add MONGODB_URI to .env.local to use your own.</p>}
